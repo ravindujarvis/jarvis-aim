@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>JARVIS AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2b;--line:#1b3b54;--cyan:#59dcff;--muted:#91aabd;--white:#effaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#16415d 0,#07111f 52%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--white);min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 15px env(safe-area-inset-bottom);display:flex;flex-direction:column}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.orb{width:43px;height:43px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:22px;font-weight:800;box-shadow:0 0 22px #59dcff55,inset 0 0 14px #59dcff22}
+h1{font-size:19px;letter-spacing:3px;margin:0}.tag{font-size:10px;color:var(--muted);letter-spacing:1.6px;margin-top:4px}
+.mode{border:1px solid #7b642c;color:#ffdc91;border-radius:30px;padding:7px 10px;font-size:10px}
+main{flex:1;padding:18px 0 20px}.hero{padding:19px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(140deg,#102b40,#0a1827);margin-bottom:16px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan)}h2{font-size:22px;margin:8px 0}.hero p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:105px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:16px;background:#0d1e2e;color:var(--white)}
+.tile:active{border-color:var(--cyan);background:#112d40}.ico{font-size:23px}.tile b{display:block;margin-top:10px;font-size:14px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.panel{display:none;margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#0b1b2a}.panel.active{display:block}.panel h3{margin:0 0 8px;font-size:16px}.panel p{font-size:13px;color:var(--muted);line-height:1.5}
+textarea,input{width:100%;background:#071522;border:1px solid #23445b;border-radius:12px;color:white;padding:12px;font:inherit;font-size:14px;outline:none}textarea{min-height:86px;resize:vertical}
+.actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}button.primary,button.secondary{border:0;border-radius:11px;padding:11px 14px;font-weight:700}button.primary{background:var(--cyan);color:#03111b}button.secondary{background:#19364b;color:#dff7ff}
+#messages{display:flex;flex-direction:column;gap:9px;margin:12px 0}.msg{max-width:90%;white-space:pre-wrap;line-height:1.5;font-size:13px;padding:11px 13px;border-radius:14px}.bot{background:#112a3d;border:1px solid #21445c;align-self:flex-start}.user{background:#124057;align-self:flex-end}
+footer{border-top:1px solid var(--line);padding:12px 0 20px;color:var(--muted);font-size:10px;text-align:center}
+#toast{font-size:12px;color:#ffdc91;margin-top:9px;min-height:18px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="orb">J</div><div><h1>JARVIS AI</h1><div class="tag">YOUR PERSONAL AI SYSTEM</div></div></div>
+ <div class="mode" id="mode">ENGINE SETUP REQUIRED</div>
+</header>
+<main>
+ <section class="hero"><div class="eyebrow">SYSTEM ONLINE • INTERFACE READY</div><h2>Welcome back.</h2><p>I'm JARVIS, your personal assistant interface. Choose a tool below to get started.</p></section>
+ <section class="grid">
+  <button class="tile" data-panel="chat"><span class="ico">◉</span><b>AI Chat</b><small>Offline / Online assistant</small></button>
+  <button class="tile" data-panel="image"><span class="ico">▧</span><b>Image Studio</b><small>Create images from prompts</small></button>
+  <button class="tile" data-panel="video"><span class="ico">▷</span><b>Video Studio</b><small>Plan AI video creation</small></button>
+  <button class="tile" data-panel="voice"><span class="ico">♬</span><b>Voice Assistant</b><small>Speak and listen</small></button>
+  <button class="tile" data-panel="memory"><span class="ico">◈</span><b>Memory</b><small>Personal preferences</small></button>
+  <button class="tile" data-panel="settings"><span class="ico">⚙</span><b>Settings</b><small>System information</small></button>
+ </section>
+ <section class="panel active" id="chat">
+  <h3>◉ JARVIS Chat</h3><p>This first build is the custom app interface. Connect a local model for genuine offline answers or an online AI service for cloud answers. No API is connected yet.</p>
+  <div id="messages"><div class="msg bot">Hello. JARVIS interface is ready. AI engine connection is the next setup step.</div></div>
+  <textarea id="chatInput" placeholder="Type a message to JARVIS..."></textarea><div class="actions"><button class="primary" id="send">Send</button><button class="secondary" id="speak">Read aloud</button></div>
+ </section>
+ <section class="panel" id="image"><h3>▧ Image Studio</h3><p>Describe the image you want to create. Image generation needs an online image model; this interface does not generate an image until one is connected.</p><textarea placeholder="Example: futuristic city at night, cinematic lighting..."></textarea><div class="actions"><button class="primary" id="imageInfo">Prepare prompt</button></div></section>
+ <section class="panel" id="video"><h3>▷ Video Studio</h3><p>Write a scene or video idea. A connected online video-generation service will be needed to render the actual video.</p><textarea placeholder="Describe your video scene..."></textarea><div class="actions"><button class="primary" id="videoInfo">Prepare video prompt</button></div></section>
+ <section class="panel" id="voice"><h3>♬ Voice Assistant</h3><p>Use your browser's built-in speech recognition and speech synthesis if supported. This is device/browser functionality, not the connected AI brain.</p><div class="actions"><button class="primary" id="listen">Start voice input</button><button class="secondary" id="sayHello">Test voice</button></div></section>
+ <section class="panel" id="memory"><h3>◈ Memory</h3><p>This demo does not save personal information to a server. Persistent private memory can be added later with on-device storage and user controls.</p></section>
+ <section class="panel" id="settings"><h3>⚙ System Settings</h3><p><b>Device target:</b> iPhone 13 Pro<br><b>Interface:</b> JARVIS custom build v1<br><b>Local AI:</b> Not connected<br><b>Online AI:</b> Not connected<br><b>Image / Video engines:</b> Not connected</p></section>
+ <div id="toast"></div>
+</main>
+<footer>JARVIS AI • PERSONAL BUILD • V1.0</footer>
+</div>
+<script>
+const panels=[...document.querySelectorAll('.panel')],toast=document.getElementById('toast');
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));toast.textContent='';}));
+function notify(t){toast.textContent=t}
+document.getElementById('send').onclick=()=>{const t=document.getElementById('chatInput'),v=t.value.trim();if(!v)return;const m=document.getElementById('messages');let u=document.createElement('div');u.className='msg user';u.textContent=v;m.append(u);let a=document.createElement('div');a.className='msg bot';a.textContent='I received your message. The AI brain is not connected yet; this build is the custom interface only.';m.append(a);t.value='';};
+document.getElementById('speak').onclick=()=>{const last=[...document.querySelectorAll('#messages .msg')].at(-1)?.textContent||'Hello';if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(last));}else notify('Speech output is not supported in this browser.');};
+document.getElementById('sayHello').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.speak(new SpeechSynthesisUtterance('Hello. I am Jarvis.'));else notify('Speech is not supported here.');};
+document.getElementById('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){notify('Voice input is not supported in this browser.');return;}const r=new SR();r.lang='si-LK';r.onresult=e=>{document.getElementById('chatInput').value=e.results[0][0].transcript;notify('Voice text added to chat.');};r.onerror=()=>notify('Could not recognize speech. Try again.');r.start();notify('Listening...');};
+document.getElementById('imageInfo').onclick=()=>notify('Prompt prepared in the box. Connect an image-generation service to create images.');
+document.getElementById('videoInfo').onclick=()=>notify('Video prompt prepared in the box. Connect a video-generation service to render a video.');
+</script>
+</body>
+</html>
